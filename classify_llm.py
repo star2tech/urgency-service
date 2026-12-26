@@ -3,7 +3,7 @@
 Setup (on your own computer):
     pip install pandas requests
     export OPENROUTER_API_KEY="your key"      # never paste the key into this file or GitHub
-    export OPENROUTER_MODEL="paste-model-id-here"   # e.g. a free one from openrouter.ai/models?pricing=free (ids end in :free)
+    export OPENROUTER_MODEL="google/gemma-4-26b-a4b-it:free"   # optional: this is already the default; any free model id ending in :free works
     python classify_llm.py
 To change models later, just change OPENROUTER_MODEL and run again. Nothing else in the code needs to change.
 
@@ -29,7 +29,7 @@ except ImportError:
     sys.exit("Can't find classify.py next to this file. Put classify.py (with that exact name) in the same folder.")
 
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
-MODEL = os.environ.get("OPENROUTER_MODEL", "anthropic/claude-sonnet-5.6")
+MODEL = os.environ.get("OPENROUTER_MODEL", "google/gemma-4-26b-a4b-it:free")
 SRC, OUT = "batch.csv", "tagged_llm.csv"
 WORKERS = int(os.environ.get("OPENROUTER_WORKERS", "2"))  # free models rate-limit, so go gently
 TAGS = {"urgent", "soon", "routine"}
